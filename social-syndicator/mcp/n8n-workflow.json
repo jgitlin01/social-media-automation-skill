@@ -1,0 +1,176 @@
+{
+  "name": "Social Syndicator - Blotato Batch Publisher",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Social Syndicator → Blotato\n\n1. Create a **Header Auth** credential: name `blotato-api-key`, value = your Blotato API key (from my.blotato.com → Settings → API). Never paste the key into the workflow itself.\n2. Assign it to the *Send to Blotato* node.\n3. Activate the workflow and copy the production webhook URL.\n4. POST `output/<client>-posts.json` to the webhook (see mcp/README.md).\n\n**Prefer the official Blotato node?** n8n Settings → *Verified Community Nodes* → enable → in the editor search \"Blotato\" (`@blotato/n8n-nodes-blotato`) → Install, then replace *Send to Blotato* with the Blotato node (resource: Post → Publish) using the same field mapping.",
+        "height": 420,
+        "width": 400
+      },
+      "id": "note-1",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-460, -100]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "blotato-batch",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Receive Post Batch",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "blotato-batch"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Accept either {posts: [...]} or a bare array of Blotato POST bodies.\nconst body = $input.first().json.body ?? $input.first().json;\nconst posts = Array.isArray(body) ? body : body.posts;\nif (!Array.isArray(posts) || posts.length === 0) {\n  throw new Error('Webhook payload must be {posts: [...]} or an array of Blotato post bodies');\n}\nconst staticData = $getWorkflowStaticData('global');\nstaticData.failures = [];\nstaticData.succeeded = 0;\nreturn posts.map(p => ({ json: p }));"
+      },
+      "id": "code-split",
+      "name": "Unpack Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "loop-1",
+      "name": "Loop Posts",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.blotato.com/v2/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ post: $json.post, scheduledTime: $json.scheduledTime, useNextFreeSlot: $json.useNextFreeSlot }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": false
+            }
+          }
+        }
+      },
+      "id": "http-blotato",
+      "name": "Send to Blotato",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, -60],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_CREDENTIAL_ID",
+          "name": "Blotato blotato-api-key header"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Count success + submission id for the final summary.\nconst staticData = $getWorkflowStaticData('global');\nstaticData.succeeded = (staticData.succeeded ?? 0) + 1;\nreturn $input.all();"
+      },
+      "id": "code-ok",
+      "name": "Record Success",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, -100]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Failure branch: keep the post identity + error, never abort the batch.\nconst staticData = $getWorkflowStaticData('global');\nstaticData.failures = staticData.failures ?? [];\nfor (const item of $input.all()) {\n  staticData.failures.push({\n    platform: item.json.post?.content?.platform,\n    scheduledTime: item.json.scheduledTime,\n    error: item.json.error?.message ?? item.error?.message ?? 'unknown error',\n  });\n}\nreturn $input.all();"
+      },
+      "id": "code-fail",
+      "name": "Log Failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 80]
+    },
+    {
+      "parameters": {
+        "amount": 2.5,
+        "unit": "seconds"
+      },
+      "id": "wait-1",
+      "name": "Throttle (30 req/min)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1120, 0],
+      "webhookId": "throttle-wait"
+    },
+    {
+      "parameters": {
+        "jsCode": "const staticData = $getWorkflowStaticData('global');\nreturn [{ json: {\n  succeeded: staticData.succeeded ?? 0,\n  failed: (staticData.failures ?? []).length,\n  failures: staticData.failures ?? [],\n} }];"
+      },
+      "id": "code-summary",
+      "name": "Build Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "respond-1",
+      "name": "Respond With Summary",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [900, 220]
+    }
+  ],
+  "connections": {
+    "Receive Post Batch": {
+      "main": [[{ "node": "Unpack Batch", "type": "main", "index": 0 }]]
+    },
+    "Unpack Batch": {
+      "main": [[{ "node": "Loop Posts", "type": "main", "index": 0 }]]
+    },
+    "Loop Posts": {
+      "main": [
+        [{ "node": "Build Summary", "type": "main", "index": 0 }],
+        [{ "node": "Send to Blotato", "type": "main", "index": 0 }]
+      ]
+    },
+    "Send to Blotato": {
+      "main": [
+        [{ "node": "Record Success", "type": "main", "index": 0 }],
+        [{ "node": "Log Failure", "type": "main", "index": 0 }]
+      ]
+    },
+    "Record Success": {
+      "main": [[{ "node": "Throttle (30 req/min)", "type": "main", "index": 0 }]]
+    },
+    "Log Failure": {
+      "main": [[{ "node": "Throttle (30 req/min)", "type": "main", "index": 0 }]]
+    },
+    "Throttle (30 req/min)": {
+      "main": [[{ "node": "Loop Posts", "type": "main", "index": 0 }]]
+    },
+    "Build Summary": {
+      "main": [[{ "node": "Respond With Summary", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveExecutionProgress": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

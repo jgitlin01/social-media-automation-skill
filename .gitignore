@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# publish checkpoints & failure logs are per-run local state
+social-syndicator/output/*.sent
+social-syndicator/output/*.failures
+.env

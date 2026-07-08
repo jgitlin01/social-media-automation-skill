@@ -1,0 +1,352 @@
+# Beyond Stem Cells — social-syndicator client config
+# Fill every "" credential/ID field after running the Blotato discovery calls
+# (see references/blotato-api.md, Step 0). Never guess IDs.
+
+client:
+  name: "Beyond Stem Cells"
+  website: "https://beyondstemcells.com"
+  sitemap: "https://beyondstemcells.com/sitemap.xml"   # sitemap INDEX -> also crawls sitemap-pages.xml & sitemap-posts.xml
+  timezone: "America/Denver"
+  posting_time: "09:00"
+  locations: ["Littleton (Denver), CO", "Las Vegas, NV"]
+  brand_voice: "Warm, credible, patient-first regenerative-medicine clinic. Educational, hopeful, non-hype."
+
+drive:
+  folder_url: "https://drive.google.com/drive/folders/1BsEpCjxKOHJTKpYZEvdEfLVZQA8DY5fL?usp=sharing"
+
+schedule:
+  days: 90
+  posts_per_day: 1
+  # start: "2026-07-09"   # optional; defaults to tomorrow in the client timezone
+
+# direct = post_to_blotato.py calls the Blotato API; n8n = hand the batch to the
+# n8n webhook / MCP tool (see mcp/README.md)
+delivery_mode: direct
+
+platforms:                 # fill accountId/pageId/boardId after GET /v2/users/me/accounts
+  twitter:   { enabled: true,  accountId: "" }
+  instagram: { enabled: true,  accountId: "" }
+  facebook:  { enabled: true,  accountId: "", pageId: "" }
+  linkedin:  { enabled: true,  accountId: "", pageId: "" }
+
+compliance:
+  # Medical/regulatory guardrails — MANDATORY for this client:
+  - "Do NOT make treatment outcome guarantees or cure claims."
+  - "No before/after medical promises; describe services, not guaranteed results."
+  - "Avoid disease-cure language; use 'may support', 'designed to', 'explore options'."
+  - "Include soft CTA to consult/learn more, never medical advice."
+
+link_map_hint:            # helps image->page matching (real verified pages)
+  peptide: "https://beyondstemcells.com/peptide-therapy/"
+  red_light: "https://beyondstemcells.com/red-light-ir-therapy/"
+  exosome: "https://beyondstemcells.com/regenerative-medicine/"
+  stem_cell: "https://beyondstemcells.com/regenerative-medicine/"
+  prp: "https://beyondstemcells.com/regenerative-medicine/"
+  hair_men: "https://beyondstemcells.com/hair-restoration-for-men/"
+  hair_women: "https://beyondstemcells.com/hair-restoration-for-women/"
+  weight: "https://beyondstemcells.com/weight-management/"
+  semaglutide: "https://beyondstemcells.com/semaglutide/"
+  tirzepatide: "https://beyondstemcells.com/tirzepatide/"
+  knee: "https://beyondstemcells.com/knee-pain/"
+  shoulder: "https://beyondstemcells.com/shoulder-pain/"
+  hip: "https://beyondstemcells.com/hip-pain/"
+  elbow: "https://beyondstemcells.com/elbow-pain/"
+  neck: "https://beyondstemcells.com/neck-pain-treatment-littleton-co/"
+  hand_wrist: "https://beyondstemcells.com/hand-wrist-conditions/"
+  joint: "https://beyondstemcells.com/joint-regeneration/"
+  sports_injury: "https://beyondstemcells.com/sports-injury-treatment/"
+  arthritis: "https://beyondstemcells.com/arthritis-treatment/"
+  foot: "https://beyondstemcells.com/foot-pain-treatment/"
+  ankle: "https://beyondstemcells.com/ankle-pain-treatment/"
+  shockwave: "https://beyondstemcells.com/shockwave/"
+  ed_shockwave: "https://beyondstemcells.com/shockwave-therapy-for-erectile-dysfunction/"
+  p_shot: "https://beyondstemcells.com/p-shot-for-erectile-dysfunction/"
+  o_shot: "https://beyondstemcells.com/o-shot/"
+  microneedling: "https://beyondstemcells.com/facial-microneedling-denver/"
+  faq: "https://beyondstemcells.com/frequently-asked-questions/"
+  consult: "https://beyondstemcells.com/book-stem-cell-consultation/"
+  fallback: "https://beyondstemcells.com/"
+
+hashtags:
+  brand: ["BeyondStemCells"]
+  location: ["LittletonCO", "DenverWellness", "ColoradoHealth", "LasVegasWellness"]
+  broad: ["RegenerativeMedicine", "WellnessJourney", "HealthAndWellness"]
+
+# Image -> service detection. Ordered: first (best-scoring) match wins, so put the
+# most specific keyword sets first. `keywords` are matched (prefix-tolerant) against
+# filename tokens. `link` is a link_map_hint key. `confidence` below "high" gets the
+# post flagged for human review of the landing-page match.
+services:
+  - key: semaglutide
+    keywords: [semaglutide]
+    link: semaglutide
+    display: "Semaglutide Therapy"
+    confidence: high
+    blurb: "Semaglutide is a physician-supervised option in our medical weight management programs, designed to support your goals alongside real clinical guidance."
+    tags: [Semaglutide, MedicalWeightLoss]
+  - key: tirzepatide
+    keywords: [tirzepatide]
+    link: tirzepatide
+    display: "Tirzepatide Therapy"
+    confidence: high
+    blurb: "Tirzepatide is a physician-supervised option in our medical weight management programs, paired with monitoring and lifestyle support."
+    tags: [Tirzepatide, MedicalWeightLoss]
+  - key: plantar_fasciitis
+    keywords: [plantar]
+    link: foot
+    display: "Plantar Fasciitis Care"
+    confidence: high
+    blurb: "Heel pain shouldn't set your daily limits. Our regenerative options for plantar fasciitis are designed to support healing without surgery."
+    tags: [PlantarFasciitis, FootPain, HeelPain]
+  - key: arthritis
+    keywords: [arthritis]
+    link: arthritis
+    display: "Arthritis Relief & Joint Support"
+    confidence: high
+    blurb: "Living with arthritis raises real questions. We offer non-surgical, regenerative options designed to support joint comfort and mobility."
+    tags: [ArthritisRelief, JointHealth]
+  - key: sports_injury
+    keywords: [sports]
+    link: sports_injury
+    display: "Sports Injury Recovery"
+    confidence: high
+    blurb: "From weekend warriors to competitive athletes, our regenerative sports-injury care is designed to support your return to the activities you love."
+    tags: [SportsInjury, SportsRecovery, AthleteHealth]
+  - key: fue_hair
+    keywords: [fue]
+    link: hair_men
+    display: "FUE Hair Transplant"
+    confidence: high
+    blurb: "FUE hair transplantation uses your own follicles for a natural look. Explore whether it fits your hair restoration goals."
+    tags: [FUEHairTransplant, HairRestoration, HairLossSolutions]
+  - key: hair_restoration
+    keywords: [hair, restoration]
+    link: hair_men
+    display: "Hair Restoration"
+    confidence: medium
+    blurb: "Professional hair restoration starts with understanding your options — from regenerative therapies to transplantation, tailored to you."
+    tags: [HairRestoration, HairGrowth]
+  - key: skin_hair
+    keywords: [skin, hair]
+    link: hair_women
+    display: "Skin & Hair Growth Support"
+    confidence: low
+    blurb: "Healthier-looking skin and hair often start from within. Our regenerative and wellness services are designed to support both."
+    tags: [SkinHealth, HairGrowth, GlowUp]
+  - key: peptide
+    keywords: [peptide]
+    link: peptide
+    display: "Peptide Therapy"
+    confidence: high
+    blurb: "Peptides are small signaling molecules your body already uses. Peptide therapy is designed to support energy, recovery, and healthy aging."
+    tags: [PeptideTherapy, CellularHealth, HealthyAging]
+  - key: red_light
+    keywords: [red, light]
+    link: red_light
+    display: "Red Light & Infrared Therapy"
+    confidence: high
+    blurb: "Red light and infrared therapy use specific wavelengths of light, designed to support cellular energy, skin health, and recovery."
+    tags: [RedLightTherapy, Photobiomodulation, RecoveryTools]
+  - key: stem_cell
+    keywords: [stem, cell]
+    link: stem_cell
+    display: "Stem Cell Therapy"
+    confidence: high
+    blurb: "Curious what stem cell therapy actually involves? We walk every patient through the science, the process, and whether it's a fit — no pressure."
+    tags: [StemCellTherapy, RegenerativeMedicine]
+  - key: exosome
+    keywords: [exosome]
+    link: exosome
+    display: "Exosome Therapy"
+    confidence: high
+    blurb: "Exosomes are cell-derived messengers studied for their role in cellular communication. Our exosome therapy is designed to support regeneration and recovery."
+    tags: [ExosomeTherapy, CellularRegeneration]
+  - key: prp
+    keywords: [prp]
+    link: prp
+    display: "PRP Therapy"
+    confidence: high
+    blurb: "PRP (platelet-rich plasma) concentrates growth factors from your own blood — a regenerative option designed to support your body's natural healing."
+    tags: [PRPTherapy, PlateletRichPlasma, JointHealth]
+  - key: oshot_pshot
+    keywords: [oshot]
+    link: o_shot
+    display: "O-Shot & P-Shot Therapy"
+    confidence: medium
+    blurb: "The O-Shot and P-Shot use your own platelet-rich plasma, designed to support intimate wellness. A private consultation answers every question."
+    tags: [SexualWellness, PRPTherapy, IntimateHealth]
+  - key: sexual_wellness
+    keywords: [sexual]
+    link: o_shot
+    display: "Sexual Wellness & Vitality"
+    confidence: low
+    blurb: "Sexual wellness is health care. We offer discreet, physician-guided options designed to support vitality and confidence."
+    tags: [SexualWellness, VitalitySupport]
+  - key: mens_performance
+    keywords: [mens, performance]
+    link: p_shot
+    display: "Men's Performance Optimization"
+    confidence: low
+    blurb: "Men's health deserves a real plan, not guesswork. Explore physician-guided options designed to support performance and vitality."
+    tags: [MensHealth, PerformanceOptimization]
+  - key: neurotoxin_filler
+    keywords: [neurotoxin]
+    link: fallback
+    display: "Facial Rejuvenation (Neurotoxin & Filler)"
+    confidence: low
+    blurb: "Advanced neurotoxin and filler treatments, thoughtfully placed for medical-grade facial rejuvenation that still looks like you."
+    tags: [FacialRejuvenation, MedicalAesthetics]
+  - key: facial_aesthetics
+    keywords: [facial]
+    link: microneedling
+    display: "Facial Aesthetics"
+    confidence: medium
+    blurb: "Facial aesthetics at a medical clinic means science-backed options — like microneedling — designed to support your skin's natural renewal."
+    tags: [FacialAesthetics, Microneedling, SkinCare]
+  - key: aesthetic
+    keywords: [aesthetic]
+    link: microneedling
+    display: "Aesthetic Rejuvenation"
+    confidence: low
+    blurb: "Aesthetic rejuvenation, the medical-spa way: evidence-informed treatments designed to support healthy, refreshed-looking skin."
+    tags: [AestheticMedicine, SkinRenewal]
+  - key: weight
+    keywords: [weight]
+    link: weight
+    display: "Medical Weight Management"
+    confidence: high
+    blurb: "Our medical weight management programs — including semaglutide and tirzepatide options — pair physician oversight with a plan built around you."
+    tags: [MedicalWeightLoss, WeightManagement, Semaglutide]
+  - key: joint_pain
+    keywords: [joint]
+    link: joint
+    display: "Joint Pain Relief"
+    confidence: high
+    blurb: "Joint pain doesn't have to mean surgery first. Our non-surgical regenerative options are designed to support comfort and mobility."
+    tags: [JointPainRelief, JointRegeneration, NonSurgical]
+  - key: pain_management
+    keywords: [pain, management]
+    link: joint
+    display: "Pain Management & Relief Support"
+    confidence: medium
+    blurb: "Persistent pain deserves more than a shrug. We help patients explore regenerative, non-surgical options designed to support relief."
+    tags: [PainManagement, PainRelief]
+  - key: regen_ortho
+    keywords: [regenerative]
+    link: joint
+    display: "Regenerative Orthopedics"
+    confidence: medium
+    blurb: "Regenerative orthopedics focuses on supporting the body's own repair processes for joints, tendons, and ligaments — surgery isn't the only path."
+    tags: [RegenerativeOrthopedics, JointHealth]
+  - key: iv_intranasal
+    keywords: [intranasal]
+    link: fallback
+    display: "IV & Intranasal Wellness"
+    confidence: low
+    blurb: "IV and intranasal wellness services deliver personalized blends in a comfortable clinic setting, designed to support how you feel day to day."
+    tags: [IVTherapy, WellnessCare]
+  - key: iv_hydration
+    keywords: [hydration]
+    link: fallback
+    display: "IV Hydration Therapy"
+    confidence: low
+    blurb: "IV hydration delivers fluids and nutrients directly, designed to support recovery, energy, and everyday wellness."
+    tags: [IVHydration, IVTherapy]
+  - key: brain_fog
+    keywords: [brain]
+    link: fallback
+    display: "Brain Fog & Energy Support"
+    confidence: low
+    blurb: "That foggy, flat feeling is worth taking seriously. Our personalized wellness services are designed to support mental clarity and energy."
+    tags: [BrainFog, EnergySupport, MentalClarity]
+  - key: muscle_recovery
+    keywords: [muscle]
+    link: fallback
+    display: "Muscle Recovery Support"
+    confidence: low
+    blurb: "Training hard is half the story — recovery is the other half. Explore therapies designed to support muscle repair and readiness."
+    tags: [MuscleRecovery, RecoveryDay]
+  - key: sleep
+    keywords: [sleep]
+    link: fallback
+    display: "Sleep & Wellness Support"
+    confidence: low
+    blurb: "Better days tend to start with better nights. Our wellness services are designed to support healthy sleep and daily restoration."
+    tags: [SleepWellness, RestAndRecovery]
+  - key: inflammation
+    keywords: [inflammation]
+    link: fallback
+    display: "Inflammation Support"
+    confidence: low
+    blurb: "Ongoing inflammation is a conversation worth having with a clinician. Explore wellness options designed to support your body's balance."
+    tags: [InflammationSupport, WellnessCare]
+  - key: taste_smell
+    keywords: [taste]
+    link: fallback
+    display: "Taste & Smell Recovery Support"
+    confidence: low
+    blurb: "Changes in taste and smell affect daily life more than most people realize. Ask about supportive options designed to help you explore recovery."
+    tags: [TasteAndSmell, WellnessSupport]
+  - key: balance
+    keywords: [balance]
+    link: fallback
+    display: "Balance & Vestibular Wellness"
+    confidence: low
+    blurb: "Feeling steady matters at every age. Our wellness team helps you explore supportive options for balance and confidence in motion."
+    tags: [BalanceSupport, HealthyAging]
+  - key: frailty_aging
+    keywords: [frailty]
+    link: fallback
+    display: "Healthy Aging Support"
+    confidence: low
+    blurb: "Aging well is an active project. Explore regenerative and wellness options designed to support strength, energy, and independence."
+    tags: [HealthyAging, Longevity]
+  - key: full_body
+    keywords: [full, body]
+    link: fallback
+    display: "Full Body Wellness"
+    confidence: medium
+    blurb: "Whole-person care, under one roof: regenerative medicine, IV wellness, and recovery therapies designed to support how you live."
+    tags: [FullBodyWellness, WholePersonCare]
+  - key: wellness_optimization
+    keywords: [optimization]
+    link: fallback
+    display: "Wellness Optimization"
+    confidence: low
+    blurb: "Optimization isn't a buzzword when it's personalized. Our clinicians build wellness plans designed to support your specific goals."
+    tags: [WellnessOptimization, PeakPerformance]
+  - key: energy_boost
+    keywords: [energy]
+    link: fallback
+    display: "Energy & Vitality Support"
+    confidence: low
+    blurb: "Running on empty isn't a personality trait. Explore IV and wellness options designed to support steady, sustainable energy."
+    tags: [EnergyBoost, VitalitySupport]
+  - key: personalized_blends
+    keywords: [personalized]
+    link: fallback
+    display: "Personalized Wellness Blends"
+    confidence: low
+    blurb: "No two patients need the same thing. Our personalized wellness blends are built around your labs, goals, and lifestyle."
+    tags: [PersonalizedWellness, CustomCare]
+  - key: clinic
+    keywords: [clinic]
+    link: fallback
+    display: "Our Clinic Experience"
+    confidence: high
+    blurb: "A comfortable, unhurried clinic experience — because good medicine starts with feeling heard, not rushed."
+    tags: [PatientFirst, MedicalSpa]
+  - key: comprehensive
+    keywords: [comprehensive]
+    link: fallback
+    display: "Comprehensive Wellness Care"
+    confidence: medium
+    blurb: "One partner for regenerative medicine, wellness, and recovery — comprehensive care designed around your health goals."
+    tags: [ComprehensiveCare, WellnessCenter]
+  - key: intranasal_generic
+    keywords: [iv]
+    link: fallback
+    display: "IV Wellness Services"
+    confidence: low
+    blurb: "IV wellness services deliver personalized nutrient blends in a relaxed clinic setting, designed to support recovery and everyday energy."
+    tags: [IVTherapy, WellnessServices]

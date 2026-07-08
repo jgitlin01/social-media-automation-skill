@@ -1,0 +1,218 @@
+{
+  "days": 90,
+  "start": "2026-07-09",
+  "platforms": [
+    "twitter",
+    "instagram",
+    "facebook",
+    "linkedin"
+  ],
+  "images_available": 45,
+  "posts_generated": 360,
+  "pending_media": [
+    "01_prp_therapy_join",
+    "02_exosome_therap",
+    "03_fue_hair_transpl",
+    "04_peptide_therapy",
+    "05_red_light_infrare",
+    "06_stem_cell_therap",
+    "07_prp_therapy_v2",
+    "08_exosome_therap",
+    "09_fue_hair_transpl",
+    "10_peptide_therapy",
+    "11_red_light_therapy",
+    "12_stem_cell_therap",
+    "13_oshot_pshot_sex",
+    "14_neurotoxin_filler",
+    "15_medical_weight",
+    "16_comprehensive_r",
+    "17_iv_intranasal_well",
+    "18_hair_restoration",
+    "19_joint_pain_relief",
+    "20_aesthetic_rejuve",
+    "21_mens_performan",
+    "22_weight_loss_pro",
+    "23_regenerative_ort",
+    "24_facial_aesthetics",
+    "25_sports_injury_rec",
+    "26_comprehensive",
+    "27_iv_hydration_do",
+    "28_inflammation_su",
+    "29_intranasal_welln",
+    "30_brain_fog_energ",
+    "31_muscle_recovery",
+    "32_sleep_wellness_c",
+    "33_full_body_wellne",
+    "34_skin_hair_growth",
+    "35_pain_manageme",
+    "36_sexual_wellness",
+    "37_frailty_aging_sou",
+    "38_taste_smell_reco",
+    "39_balance_wellnes",
+    "40_comfortable_clin",
+    "41_personalized_ble",
+    "42_arthritis_relief_u",
+    "43_wellness_optimiz",
+    "44_plantar_fasciitis",
+    "45_energy_boost_ca"
+  ],
+  "low_confidence_matches": {
+    "13_oshot_pshot_sex": {
+      "service": "O-Shot & P-Shot Therapy",
+      "landing": "https://beyondstemcells.com/o-shot/",
+      "confidence": "medium",
+      "note": "hint map"
+    },
+    "14_neurotoxin_filler": {
+      "service": "Facial Rejuvenation (Neurotoxin & Filler)",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "16_comprehensive_r": {
+      "service": "Comprehensive Wellness Care",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "medium",
+      "note": "fallback -> homepage"
+    },
+    "17_iv_intranasal_well": {
+      "service": "IV & Intranasal Wellness",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "18_hair_restoration": {
+      "service": "Hair Restoration",
+      "landing": "https://beyondstemcells.com/hair-restoration-for-men/",
+      "confidence": "medium",
+      "note": "hint map"
+    },
+    "20_aesthetic_rejuve": {
+      "service": "Aesthetic Rejuvenation",
+      "landing": "https://beyondstemcells.com/facial-microneedling-denver/",
+      "confidence": "low",
+      "note": "hint map"
+    },
+    "21_mens_performan": {
+      "service": "Men's Performance Optimization",
+      "landing": "https://beyondstemcells.com/p-shot-for-erectile-dysfunction/",
+      "confidence": "low",
+      "note": "hint map"
+    },
+    "23_regenerative_ort": {
+      "service": "Regenerative Orthopedics",
+      "landing": "https://beyondstemcells.com/joint-regeneration/",
+      "confidence": "medium",
+      "note": "hint map"
+    },
+    "24_facial_aesthetics": {
+      "service": "Facial Aesthetics",
+      "landing": "https://beyondstemcells.com/facial-microneedling-denver/",
+      "confidence": "medium",
+      "note": "hint map"
+    },
+    "26_comprehensive": {
+      "service": "Comprehensive Wellness Care",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "medium",
+      "note": "fallback -> homepage"
+    },
+    "27_iv_hydration_do": {
+      "service": "IV Hydration Therapy",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "28_inflammation_su": {
+      "service": "Inflammation Support",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "29_intranasal_welln": {
+      "service": "IV & Intranasal Wellness",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "30_brain_fog_energ": {
+      "service": "Brain Fog & Energy Support",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "31_muscle_recovery": {
+      "service": "Muscle Recovery Support",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "32_sleep_wellness_c": {
+      "service": "Sleep & Wellness Support",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "33_full_body_wellne": {
+      "service": "Full Body Wellness",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "medium",
+      "note": "fallback -> homepage"
+    },
+    "34_skin_hair_growth": {
+      "service": "Skin & Hair Growth Support",
+      "landing": "https://beyondstemcells.com/hair-restoration-for-women/",
+      "confidence": "low",
+      "note": "hint map"
+    },
+    "35_pain_manageme": {
+      "service": "Pain Management & Relief Support",
+      "landing": "https://beyondstemcells.com/joint-regeneration/",
+      "confidence": "medium",
+      "note": "hint map"
+    },
+    "36_sexual_wellness": {
+      "service": "Sexual Wellness & Vitality",
+      "landing": "https://beyondstemcells.com/o-shot/",
+      "confidence": "low",
+      "note": "hint map"
+    },
+    "37_frailty_aging_sou": {
+      "service": "Healthy Aging Support",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "38_taste_smell_reco": {
+      "service": "Taste & Smell Recovery Support",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "39_balance_wellnes": {
+      "service": "Balance & Vestibular Wellness",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "41_personalized_ble": {
+      "service": "Personalized Wellness Blends",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "43_wellness_optimiz": {
+      "service": "Wellness Optimization",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    },
+    "45_energy_boost_ca": {
+      "service": "Energy & Vitality Support",
+      "landing": "https://beyondstemcells.com/",
+      "confidence": "low",
+      "note": "fallback -> homepage"
+    }
+  },
+  "auto_shortened": []
+}
