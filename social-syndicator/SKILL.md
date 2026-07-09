@@ -26,7 +26,8 @@ edit the scripts for a specific client.
    `client` (name, website, sitemap, timezone, posting_time, locations, brand_voice),
    `drive.folder_url`, `schedule` (days, posts_per_day), `platforms`, `compliance`,
    `link_map_hint`, and optionally `services` (keyword → landing-page/copy map) and
-   `delivery_mode` (`direct` | `n8n`, default `direct`).
+   `delivery_mode` (`direct` | `n8n`, default `direct`) plus `source_context.files`
+   for reviewed Xquik CSV or JSON source packets.
 
 2. **Enumerate the Drive images**:
    `python3 scripts/list_drive_images.py --client clients/<client>.yaml`
@@ -44,38 +45,43 @@ edit the scripts for a specific client.
    URL plus a token index for matching. The client's `link_map_hint` is merged in;
    when both know a service, prefer the **most specific** live URL.
 
-4. **Pick images round-robin.** For each scheduled day, take the next image that has
+4. **Load optional source context** from `source_context.files`. Xquik exports can
+   provide public X/Twitter source rows for themes, engagement evidence, and
+   avoid-repeat review. They never trigger publishing and must stay secondary to
+   the client's compliance rules. See `references/xquik-source-context.md`.
+
+5. **Pick images round-robin.** For each scheduled day, take the next image that has
    not been used in the current cycle (see State below). With N images and D days you
    get ⌈D/N⌉ full cycles — no image repeats until all N have been posted once.
 
-5. **Analyze each image.** These are branded graphics with text overlays. Extract:
+6. **Analyze each image.** These are branded graphics with text overlays. Extract:
    the service/treatment named, the visual theme, and any location/CTA text. The
    primary signal is the descriptive **file name** (e.g. `04_peptide_therapy_…`);
    when the file name is ambiguous, download the image and read its overlay text
    visually. Record the detected service and a confidence level.
 
-6. **Match each image to a landing page.** Score the detected service tokens against
+7. **Match each image to a landing page.** Score the detected service tokens against
    the link map. Selection order: exact service page → closest category page →
    homepage. **Always attach a real, verified URL from the link map — never invent
    one.** Record low-confidence matches so they can be reported for human review.
 
-7. **Write per-platform copy** using `scripts/generate_posts.py`. Each post gets: a
+8. **Write per-platform copy** using `scripts/generate_posts.py`. Each post gets: a
    hook, a 1–3 sentence value message, a CTA, the landing-page link, and
    platform-appropriate hashtags (see `references/platform-rules.md` for limits and
    `references/content-guidelines.md` + the client's `compliance` list for voice and
    mandatory guardrails). Hashtags mix broad and niche terms built from service +
    brand + location.
 
-8. **Validate before anything is scheduled**:
+9. **Validate before anything is scheduled**:
    `python3 scripts/validate_posts.py output/<client>-posts.json --client clients/<client>.yaml`
    Enforces per-platform character limits, required fields, `content.platform ==
    target.targetType`, root-level `scheduledTime`, public media URLs, and the
    compliance lexicon. Fix or truncate, then re-validate. Nothing ships unvalidated.
 
-9. **Write the calendar** to `output/<client>-calendar.csv` (human review) and
+10. **Write the calendar** to `output/<client>-calendar.csv` (human review) and
    `output/<client>-posts.json` (exact Blotato POST-body shape, ready to send).
 
-10. **Publish or schedule — only on explicit user instruction**:
+11. **Publish or schedule — only on explicit user instruction**:
     - `delivery_mode: direct` → `python3 scripts/post_to_blotato.py output/<client>-posts.json --confirm`
       (reads `BLOTATO_API_KEY` from the environment; throttles to ≤30 req/min).
     - `delivery_mode: n8n` → POST the batch to the n8n webhook (see `mcp/README.md`),
@@ -109,4 +115,5 @@ same cycle. Delete the file only to restart rotation from scratch.
 - `references/blotato-api.md` — Blotato v2 API contract (endpoints, body shape, pitfalls).
 - `references/platform-rules.md` — per-platform limits and formatting rules.
 - `references/content-guidelines.md` — brand voice + compliance rules.
+- `references/xquik-source-context.md` — optional Xquik source packet format and review rules.
 - `mcp/README.md` — n8n workflow install + n8n-via-MCP configuration.

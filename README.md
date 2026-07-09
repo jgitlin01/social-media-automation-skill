@@ -33,3 +33,7 @@ BLOTATO_API_KEY=... python3 scripts/post_to_blotato.py output/beyond-stem-cells-
 Nothing publishes without `--confirm`. Secrets come from env vars only
 (`BLOTATO_API_KEY`, `N8N_API_KEY`). See `social-syndicator/mcp/README.md` for the
 n8n delivery mode and MCP wiring.
+
+Optional Xquik CSV or JSON exports can be listed in `source_context.files` inside
+the client YAML. They are counted in the run summary for human review and used
+only as source context for draft themes.

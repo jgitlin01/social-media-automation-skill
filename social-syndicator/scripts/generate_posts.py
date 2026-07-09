@@ -26,7 +26,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(__file__))
-from common import load_client, output_path, tokenize  # noqa: E402
+from common import SKILL_ROOT, load_client, output_path, tokenize  # noqa: E402
 
 HOOKS = [
     "Ever wondered what {service} actually involves?",
@@ -184,6 +184,30 @@ def make_target(platform: str, pconf: dict, landing: str, alt_text: str) -> dict
     return t
 
 
+def load_source_context(cfg: dict) -> list[dict]:
+    """Return lightweight summaries for optional research exports."""
+    files = cfg.get("source_context", {}).get("files", [])
+    summaries = []
+    for rel_path in files:
+        path = rel_path if os.path.isabs(rel_path) else os.path.join(SKILL_ROOT, rel_path)
+        item = {"path": rel_path, "exists": os.path.exists(path), "rows": 0}
+        if os.path.exists(path) and path.lower().endswith(".csv"):
+            with open(path, newline="") as fh:
+                reader = csv.DictReader(fh)
+                item["columns"] = reader.fieldnames or []
+                item["rows"] = sum(1 for _ in reader)
+        elif os.path.exists(path) and path.lower().endswith(".json"):
+            with open(path) as fh:
+                data = json.load(fh)
+            if isinstance(data, list):
+                item["rows"] = len(data)
+            elif isinstance(data, dict):
+                item["rows"] = len(data.get("tweets", data.get("items", [])))
+                item["keys"] = sorted(data.keys())
+        summaries.append(item)
+    return summaries
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--client", required=True)
@@ -196,6 +220,7 @@ def main() -> int:
     args = ap.parse_args()
 
     cfg = load_client(args.client)
+    source_context = load_source_context(cfg)
     tz = ZoneInfo(cfg["client"]["timezone"])
     days = args.days or cfg["schedule"].get("days", 90)
     posting_time = cfg["client"].get("posting_time", "09:00")
@@ -316,6 +341,7 @@ def main() -> int:
         "days": days, "start": start.isoformat(), "platforms": enabled,
         "images_available": len(images), "posts_generated": len(posts),
         "pending_media": pending_media_names,
+        "source_context": source_context,
         "low_confidence_matches": low_confidence,
         "auto_shortened": shortened_log,
     }
