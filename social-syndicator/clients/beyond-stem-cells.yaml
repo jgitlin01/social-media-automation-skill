@@ -23,6 +23,11 @@ schedule:
 # n8n webhook / MCP tool (see mcp/README.md)
 delivery_mode: direct
 
+# Optional reviewed source packets from Xquik exports. These inform draft themes
+# and run-summary evidence only; they never publish or schedule posts.
+source_context:
+  files: []
+
 platforms:                 # fill accountId/pageId/boardId after GET /v2/users/me/accounts
   twitter:   { enabled: true,  accountId: "" }
   instagram: { enabled: true,  accountId: "" }
